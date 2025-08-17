@@ -1,0 +1,47 @@
+Technical Issues
+
+
+->Two commits
+
+db.session.commit() is called twice instead of committing once at the end,so it can add up the complexity of the code on a large scale.
+
+
+->No transaction / rollback
+
+If product creation succeeds but inventory creation fails, database is left inconsistent.
+
+
+->No input validation
+
+The code assumes all keys exist in request.json. Missing or wrong-type fields will cause crashes.
+eg.check like const{sku,name,price}= req.body;
+   also if the input is float or unique.
+
+
+->No HTTP status codes
+
+Always returns 200 OK. Best practice is 201 Created for resource creation or proper error codes.
+
+
+
+
+
+
+
+
+
+Business Logic Issues
+
+->Product–Warehouse relationship is wrong
+
+Business rule: A product can exist in multiple warehouses → warehouse_id should not belong to product, only to inventory.
+
+
+-\>Partial product creation risk
+
+If inventory creation fils, product exists without stock.
+
+
+->Optional fields not handled
+
+Business rule says some fields may be optional, but code assumes all fields are mandatory.
